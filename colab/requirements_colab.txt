@@ -1,0 +1,24 @@
+# Colab Pro+ dependencies.
+#
+# IMPORTANT: rely on Colab's preinstalled, CUDA-matched torch AND its numpy 2.x /
+# pandas / scipy. Do NOT pin numpy/pandas/scipy here — pinning them forces an
+# ABI-breaking downgrade against Colab's base image (symptoms: "numpy.dtype size
+# changed", sentence-transformers "No module named numpy.strings", pandas/datasets
+# import errors). We install/upgrade ONLY the ML libraries, choosing versions
+# compatible with numpy 2.x and the current CUDA toolchain.
+#
+# bitsandbytes must be new enough for Colab's CUDA build and current Triton
+# (older 0.43.x references the removed triton.ops and lacks a cuda128 binary).
+# The >= floors let pip select the newest compatible wheel without disturbing
+# numpy/torch.
+# No upper cap on transformers: capping it DOWNGRADES Colab's newer preinstalled
+# transformers, which leaves a mixed install (modeling_bert.py and
+# pytorch_utils.py from different versions -> "cannot import name
+# find_pruneable_heads_and_indices"). Floor-only pins never downgrade the base,
+# so the install stays internally consistent.
+transformers>=4.44
+accelerate>=0.33
+bitsandbytes>=0.45
+sentence-transformers>=3.1
+datasets>=2.20
+faiss-cpu>=1.8

@@ -1,0 +1,14 @@
+# Local / generic environment. On Google Colab use colab/requirements_colab.txt
+# instead (it keeps Colab's preinstalled torch, numpy, pandas and scipy).
+torch>=2.3
+transformers>=4.44
+accelerate>=0.33
+bitsandbytes>=0.45        # only needed for --precision 4bit
+sentence-transformers>=3.1
+datasets>=2.20
+faiss-cpu>=1.8
+numpy>=1.26
+pandas>=2.1
+matplotlib>=3.8
+tqdm>=4.66
+certifi
