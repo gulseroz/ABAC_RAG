@@ -45,6 +45,8 @@ cqa/
 cqa_retrieval.py         CQADupStack retrieval-stage evaluation (no LLM)
 cqa_ann.py               exact vs. HNSW/IVF search under ABAC enforcement
 cqa_generation.py        CQADupStack generation-based security run (GPU)
+cqa_shared.py            S1 vs. S1-shared vs. S2 vs. S3 under equivalent authorization
+                         semantics (adds per-sharing-group partitions; exact + HNSW/IVF)
 analysis/
   make_tables.py         LaTeX table rows of the paper from the result CSVs
   make_figures.py        figures of the paper from the result CSVs
@@ -113,6 +115,7 @@ in `docs/RUNBOOK_EnronQA.md`.
 ```bash
 python cqa_retrieval.py --env colab --out-dir Results/retrieval   # CPU, minutes
 python cqa_ann.py       --env colab --out-dir Results/ann         # CPU, 15-30 min
+python cqa_shared.py    --env colab --out-dir Results/shared      # CPU, 20-40 min
 python cqa_generation.py --env colab --profile paper \
     --out Results/generation/results.csv                          # GPU, optional
 ```
